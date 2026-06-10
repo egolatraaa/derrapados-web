@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import "tailwindcss";
+
+:root {
+  --mcqueen-red: #D71920;
+  --mcqueen-shadow: #9E0B0F;
+  --mcqueen-yellow: #FFD21F;
+  --mcqueen-orange: #F58220;
+  --mcqueen-white: #FFFFFF;
+  --mcqueen-black: #111111;
+  --mcqueen-metal: #8A8C8E;
+  --mcqueen-blue: #2A9DF4;
+  --earth: #7c3f23;
+  --sand: #f6d7a6;
+  --sunset: #f97316;
+  --ember: #dc2626;
+  --pine: #214f38;
+  --night: #170f0a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #214f38;
+  color: #fff7ed;
+  font-family: Poppins, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.display-font {
+  font-family: Poppins, ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero-pattern {
+  background: var(--mcqueen-red);
+}
+
+.hero-runner-light {
+  background:
+    radial-gradient(circle, rgba(255, 210, 31, 0.52) 0 18%, rgba(245, 130, 32, 0.34) 30%, rgba(158, 11, 15, 0.18) 48%, transparent 68%),
+    radial-gradient(circle, rgba(255, 255, 255, 0.24) 0 12%, transparent 42%);
+  filter: blur(2px);
+}
+
+.mountain-mask {
+  clip-path: polygon(0 42%, 12% 30%, 25% 45%, 39% 18%, 57% 48%, 71% 24%, 87% 45%, 100% 31%, 100% 100%, 0 100%);
+}
+
+.soft-card {
+  box-shadow: 0 28px 80px rgba(54, 23, 7, 0.18);
+}
+
+.race-card {
+  transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
