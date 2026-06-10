@@ -1,7 +1,7 @@
 <template>
-  <section id="inicio" class="relative min-h-screen bg-[#D71920]">
+  <section id="inicio" class="relative min-h-[100svh] bg-[#111111]">
     <div class="hero-copy relative z-10">
-      <div class="grid h-screen place-items-center overflow-hidden bg-[#D71920]">
+      <div class="grid h-[100svh] place-items-center overflow-hidden bg-[#111111] md:h-[100dvh]">
         <picture>
           <source v-if="race.mobileHeroImage" media="(max-width: 767px)" :srcset="race.mobileHeroImage">
           <img
@@ -13,12 +13,12 @@
         </picture>
       </div>
 
-      <div class="absolute bottom-8 left-5 hidden flex-col gap-4 sm:flex-row md:bottom-10 md:left-10">
-        <a :href="`/carreras/${race.slug}`" class="rounded-full bg-white px-8 py-4 text-center text-sm font-black uppercase tracking-[0.14em] text-[#111111] shadow-2xl shadow-[#9E0B0F]/20 transition hover:-translate-y-1">
-          Comprar boleto
+      <div class="absolute inset-x-4 bottom-4 grid grid-cols-2 gap-2 sm:left-5 sm:right-auto sm:flex sm:flex-row sm:gap-3 md:bottom-5 md:left-10">
+        <a :href="`/carreras/${race.slug}`" class="rounded-full bg-white/95 px-4 py-3 text-center text-[0.68rem] font-semibold uppercase tracking-[0.1em] text-[#111111] shadow-[0_18px_50px_rgba(0,0,0,0.22)] backdrop-blur-md transition hover:-translate-y-1 hover:bg-white sm:px-7 sm:py-4 sm:text-sm sm:tracking-[0.12em]">
+          Comprar boletos
         </a>
-        <a href="#carreras" class="rounded-full border border-white/45 px-8 py-4 text-center text-sm font-black uppercase tracking-[0.14em] text-white transition hover:-translate-y-1 hover:bg-white/10">
-          Ver carreras
+        <a href="#galeria" class="rounded-full border border-white/35 bg-black/25 px-4 py-3 text-center text-[0.68rem] font-semibold uppercase tracking-[0.1em] text-white backdrop-blur-md transition hover:-translate-y-1 hover:bg-white/10 sm:px-7 sm:py-4 sm:text-sm sm:tracking-[0.12em]">
+          Ver momentos
         </a>
       </div>
     </div>

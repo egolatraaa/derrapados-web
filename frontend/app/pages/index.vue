@@ -3,7 +3,7 @@
     <SiteNavbar :logo-src="logoSrc" />
 
     <main>
-      <HeroSection :race="site.featuredRace" />
+      <HeroSection v-if="site.featuredRace.enabled && site.featuredRace.heroImage" :race="site.featuredRace" />
       <PastRacesSection :races="site.pastRaces" />
       <GallerySection :photos="site.momentPhotos" :max-visible="8" />
       <RegistrationSection />
@@ -30,7 +30,7 @@ useSeoMeta({
 const logoSrc = '/logos/derrapadosblanco.webp'
 
 interface SiteContent {
-  featuredRace: Race & { heroImage: string }
+  featuredRace: Race & { enabled: boolean, heroImage: string }
   pastRaces: PastRace[]
   momentPhotos: GalleryPhoto[]
 }
@@ -38,6 +38,7 @@ interface SiteContent {
 const fallbackSite: SiteContent = {
   featuredRace: {
     title: 'Rayo en la ruta',
+    enabled: true,
     slug: 'rayo-en-la-ruta',
     date: '28 Jul',
     place: 'Proxima',
@@ -76,7 +77,21 @@ const { data } = await useFetch<SiteContent>('/api/site', {
   default: () => fallbackSite,
 })
 
-const site = computed(() => data.value || fallbackSite)
+const site = computed(() => {
+  const content = data.value || fallbackSite
+  const heroImage = content.featuredRace.heroImage || content.featuredRace.mobileHeroImage || ''
+  const mobileHeroImage = content.featuredRace.mobileHeroImage || heroImage
+
+  return {
+    ...content,
+    featuredRace: {
+      ...content.featuredRace,
+      heroImage,
+      mobileHeroImage,
+      enabled: content.featuredRace.enabled !== false,
+    },
+  }
+})
 
 onMounted(async () => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return

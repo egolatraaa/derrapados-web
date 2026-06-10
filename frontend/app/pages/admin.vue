@@ -20,6 +20,14 @@
           </div>
 
           <form class="space-y-7" @submit.prevent="saveHero">
+            <label class="flex items-center justify-between gap-4 rounded-[1.6rem] bg-[#f7f7f5] p-4">
+              <span>
+                <span class="block text-base font-medium">Mostrar imagen principal</span>
+                <span class="mt-1 block text-sm text-black/45">Si esta apagado, el sitio inicia directo en carreras anteriores.</span>
+              </span>
+              <input v-model="heroForm.enabled" class="h-5 w-5 accent-[#111111]" type="checkbox">
+            </label>
+
             <label class="block">
               <span class="mb-3 block text-xs font-bold uppercase tracking-[0.18em] text-black/35">Nombre de la carrera</span>
               <input v-model="heroForm.title" class="w-full rounded-[1.4rem] bg-[#f5f5f3] px-5 py-4 text-lg font-medium outline-none transition focus:bg-[#eeeeeb]" type="text" placeholder="Ej. Rayo en la ruta">
@@ -29,12 +37,14 @@
               <label class="block rounded-[2rem] bg-[#f7f7f5] p-4">
                 <span class="mb-3 block text-xs font-bold uppercase tracking-[0.18em] text-black/35">Computadora</span>
                 <img :src="previewUrl(heroForm.heroImage)" alt="Imagen para computadora" class="mb-4 h-56 w-full rounded-[1.5rem] object-cover">
+                <p class="mb-4 text-sm leading-relaxed text-black/45">Banner horizontal para pantallas grandes. Recomendado: 1920 x 1080 px o mas, formato JPG, PNG o WebP.</p>
                 <input :disabled="isUploading" class="block w-full text-sm text-black/50 file:mr-4 file:rounded-full file:border-0 file:bg-white file:px-4 file:py-2 file:text-sm file:font-bold file:text-black/70 disabled:opacity-50" type="file" accept="image/png,image/jpeg,image/webp" @change="event => uploadFile(event, 'heroImage')">
               </label>
 
               <label class="block rounded-[2rem] bg-[#f7f7f5] p-4">
                 <span class="mb-3 block text-xs font-bold uppercase tracking-[0.18em] text-black/35">Celular</span>
                 <img :src="previewUrl(heroForm.mobileHeroImage)" alt="Imagen para celular" class="mb-4 h-56 w-full rounded-[1.5rem] object-cover">
+                <p class="mb-4 text-sm leading-relaxed text-black/45">Banner vertical para telefonos. Recomendado: 1080 x 1920 px, dejando textos importantes al centro.</p>
                 <input :disabled="isUploading" class="block w-full text-sm text-black/50 file:mr-4 file:rounded-full file:border-0 file:bg-white file:px-4 file:py-2 file:text-sm file:font-bold file:text-black/70 disabled:opacity-50" type="file" accept="image/png,image/jpeg,image/webp" @change="event => uploadFile(event, 'mobileHeroImage')">
               </label>
             </div>
@@ -66,6 +76,7 @@
               <span class="mb-3 block text-xs font-bold uppercase tracking-[0.18em] text-black/35">Imagen</span>
               <img v-if="raceForm.bannerImage" :src="previewUrl(raceForm.bannerImage)" alt="Imagen de carrera" class="mb-4 h-44 w-full rounded-[1.5rem] object-cover">
               <div v-else class="mb-4 grid h-44 place-items-center rounded-[1.5rem] bg-white text-sm text-black/35">Sin imagen</div>
+              <p class="mb-4 text-sm leading-relaxed text-black/45">Imagen para la tarjeta de una carrera pasada. Recomendado: 1600 x 1000 px o formato horizontal similar.</p>
               <input :disabled="isUploading" class="block w-full text-sm text-black/50 file:mr-4 file:rounded-full file:border-0 file:bg-white file:px-4 file:py-2 file:text-sm file:font-bold file:text-black/70 disabled:opacity-50" type="file" accept="image/png,image/jpeg,image/webp" @change="event => uploadFile(event, 'raceBanner')">
             </label>
 
@@ -107,7 +118,7 @@
               <form class="flex items-center gap-3" @submit.prevent="createPhoto">
                 <input v-model="photoForm.alt" class="hidden rounded-full bg-[#f5f5f3] px-4 py-3 text-sm outline-none focus:bg-[#eeeeeb] md:block" placeholder="Descripcion">
                 <label class="cursor-pointer rounded-full bg-[#f5f5f3] px-4 py-3 text-xs font-bold text-black/55 transition hover:bg-[#eeeeeb]">
-                  Subir foto
+                  Subir foto 1200 x 1200
                   <input class="hidden" type="file" accept="image/png,image/jpeg,image/webp" @change="event => uploadFile(event, 'photo')">
                 </label>
                 <button class="rounded-full bg-[#111111] px-4 py-3 text-xs font-bold text-white">Agregar</button>
@@ -136,7 +147,7 @@ import type { Race } from '../types/race'
 interface AdminPastRace extends PastRace { id?: number }
 interface AdminPhoto extends GalleryPhoto { id?: number }
 interface SiteContent {
-  featuredRace: Race & { heroImage: string }
+  featuredRace: Race & { enabled: boolean, heroImage: string }
   pastRaces: AdminPastRace[]
   momentPhotos: AdminPhoto[]
 }
@@ -146,12 +157,13 @@ useSeoMeta({ title: 'Panel | Derrapados' })
 const { data, refresh } = await useFetch<SiteContent>('/api/site')
 
 const site = computed(() => data.value || {
-  featuredRace: { title: '', slug: '', date: '', place: '', tag: '', status: 'published', copy: '', heroImage: '', mobileHeroImage: '', theme: 'mcqueen' },
+  featuredRace: { enabled: true, title: '', slug: '', date: '', place: '', tag: '', status: 'published', copy: '', heroImage: '', mobileHeroImage: '', theme: 'mcqueen' },
   pastRaces: [],
   momentPhotos: [],
 } as SiteContent)
 
 const heroForm = reactive({
+  enabled: site.value.featuredRace.enabled !== false,
   title: site.value.featuredRace.title,
   heroImage: site.value.featuredRace.heroImage,
   mobileHeroImage: site.value.featuredRace.mobileHeroImage || site.value.featuredRace.heroImage,
@@ -260,6 +272,7 @@ function slugify(value: string) {
 }
 
 function syncHeroForm() {
+  heroForm.enabled = site.value.featuredRace.enabled !== false
   heroForm.title = site.value.featuredRace.title
   heroForm.heroImage = site.value.featuredRace.heroImage
   heroForm.mobileHeroImage = site.value.featuredRace.mobileHeroImage || site.value.featuredRace.heroImage

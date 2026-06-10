@@ -35,6 +35,7 @@ db.exec(`
 `)
 
 const defaultSettings = {
+  featured_race_enabled: '1',
   featured_race_title: 'Rayo en la ruta',
   featured_race_slug: 'rayo-en-la-ruta',
   featured_race_hero_image: '/assets/persona-rayo.webp',

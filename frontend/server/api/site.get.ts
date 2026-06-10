@@ -17,6 +17,7 @@ export default defineEventHandler(() => {
 
   return {
     featuredRace: {
+      enabled: settings.featured_race_enabled !== '0',
       title: settings.featured_race_title,
       slug: settings.featured_race_slug,
       date: '',
@@ -25,8 +26,8 @@ export default defineEventHandler(() => {
       status: 'published',
       featured: true,
       copy: '',
-      heroImage: settings.featured_race_hero_image,
-      mobileHeroImage: settings.featured_race_mobile_hero_image,
+      heroImage: settings.featured_race_hero_image || settings.featured_race_mobile_hero_image,
+      mobileHeroImage: settings.featured_race_mobile_hero_image || settings.featured_race_hero_image,
       theme: 'mcqueen',
     },
     pastRaces,
